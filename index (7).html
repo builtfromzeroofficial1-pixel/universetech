@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UniverseTech – Powering Every Business</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--bg:#f2fbfc;--surface:#fff;--ink:#0b2a4a;--muted:#4d6678;--teal:#0f9aa8;--teal-d:#0b7480;--line:#cfe6ea;--on-teal:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#071a2b;--surface:#0e2a40;--ink:#e8f6f8;--muted:#9bb6c4;--teal:#2cc3d1;--teal-d:#5ad6e1;--line:#1d4258;--on-teal:#04222c}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+a{color:var(--teal-d)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.25rem}
+.brand span{color:var(--teal)}
+.nav{display:flex;gap:8px}
+.btn{font:inherit;font-weight:700;border-radius:999px;padding:10px 18px;border:2px solid var(--teal);background:transparent;color:var(--teal-d);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--teal);color:var(--on-teal)}
+.btn[disabled]{opacity:.6;cursor:wait}
+main{max-width:960px;margin:0 auto;padding:28px 20px 48px}
+h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.1;letter-spacing:-.03em;margin:8px 0 12px}
+.lead{color:var(--muted);font-size:1.1rem;max-width:34em;margin:0 0 20px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:32px 0 0;padding:0;list-style:none}
+.mods li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.mods b{display:block}.mods small{color:var(--muted)}
+.card{max-width:440px;margin:8px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card h2{margin:0 0 4px;font-size:1.6rem}
+.sub{margin:0 0 18px;color:var(--muted)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;font:inherit;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.card .btn{width:100%;margin-top:20px;text-align:center}
+.msg{margin-top:14px;padding:12px;border-radius:10px;border:1px solid var(--line);display:none}
+.msg.show{display:block}.msg.bad{color:#c0392b;border-color:#c0392b}
+.swap{text-align:center;margin-top:16px;color:var(--muted)}
+.view{display:none}.view.active{display:block}
+.info{display:grid;gap:8px;margin:16px 0}
+.info div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.info small{color:var(--muted);display:block}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.prow small{display:block;color:var(--muted)}
+.card .btn.sm{width:auto;margin:0;padding:6px 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prow{flex-wrap:wrap}
+h3{margin:18px 0 6px;font-size:1.05rem}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:20px;border-top:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 0 12px;max-width:440px;margin:0 auto}
+.tabs .btn{padding:8px 14px;white-space:nowrap}
+.tabs .btn.on{background:var(--teal);color:var(--on-teal)}
+.off{display:none!important}
+.xl{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:6px;margin:8px 0;align-items:center}
+.xl select,.xl input{padding:8px;min-width:0}
+.inv{background:#fff;color:#000;padding:14px;border-radius:10px;margin-bottom:8px}
+.inv table{width:100%;border-collapse:collapse}.inv td{padding:4px;border-bottom:1px solid #ddd}
+@media print{body *{visibility:hidden}#inv,#inv *{visibility:visible}#inv{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#home">
+    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 6h8v18a3 3 0 0 0 6 0V6h8v18a11 11 0 0 1-22 0z" fill="currentColor"/><path d="M2 30c10 8 28 4 36-12" fill="none" stroke="#0f9aa8" stroke-width="3.5" stroke-linecap="round"/></svg>
+    <div>Universe<span>Tech</span></div>
+  </a>
+  <nav class="nav" id="nav"></nav>
+</header>
+<main>
+<section id="home" class="view">
+  <h1>Powering every business.</h1>
+  <p class="lead">Billing, stock, accounts and an AI assistant in one place, for shops and companies of any size.</p>
+  <div class="cta"><a class="btn primary" href="#demo">Request a demo</a><a class="btn" href="#login">Log in</a></div>
+  <ul class="mods">
+    <li><b>POS</b><small>Billing, invoices, returns</small></li>
+    <li><b>ERP</b><small>Inventory, purchases, accounts</small></li>
+    <li><b>Hotel &amp; booking</b><small>Coming soon</small></li>
+    <li><b>AI assistant</b><small>Help and complaint tickets</small></li>
+  </ul>
+</section>
+
+<section id="demo" class="view"><div class="card">
+  <h2>Request a demo</h2><p class="sub">We review every request. Once approved, you can register with the same email and start a 2-month free trial.</p>
+  <form id="fDemo" novalidate>
+    <label for="qn">Your name</label><input id="qn" autocomplete="name">
+    <label for="qb">Business name</label><input id="qb" autocomplete="organization">
+    <label for="qt">Business type</label>
+    <select id="qt"><option value="mobile">Mobile shop</option><option value="grocery">Grocery store</option><option value="butcher">Butcher / chicken shop</option><option value="restaurant">Restaurant</option><option value="medical">Medical store</option><option value="clothing">Clothing store</option><option value="wholesale">Wholesale</option><option value="supermarket">Supermarket</option><option value="general">Other</option></select>
+    <label for="qp">Phone or WhatsApp</label><input id="qp" type="tel" autocomplete="tel">
+    <label for="qe">Email</label><input id="qe" type="email" autocomplete="email">
+    <button class="btn primary" type="submit">Send request</button>
+  </form>
+  <div class="msg" id="qmsg" role="alert"></div>
+</div></section>
+
+<section id="login" class="view"><div class="card">
+  <h2>Log in</h2><p class="sub">Welcome back to UniverseTech.</p>
+  <form id="fLogin" novalidate>
+    <label for="le">Email</label><input id="le" type="email" autocomplete="email">
+    <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password">
+    <button class="btn primary" type="submit">Log in</button>
+  </form>
+  <div class="msg" id="lmsg" role="alert"></div>
+  <p class="swap">New here? <a href="#register">Create an account</a></p>
+</div></section>
+
+<section id="register" class="view"><div class="card">
+  <h2>Create your account</h2><p class="sub">Only for approved businesses. Use the email from your demo request.</p>
+  <form id="fReg" novalidate>
+    <label for="rb">Business name</label><input id="rb" autocomplete="organization">
+    <label for="rn">Your name</label><input id="rn" autocomplete="name">
+    <label for="re">Email</label><input id="re" type="email" autocomplete="email">
+    <label for="rp">Password (8+ characters)</label><input id="rp" type="password" autocomplete="new-password">
+    <button class="btn primary" type="submit">Create account</button>
+  </form>
+  <div class="msg" id="rmsg" role="alert"></div>
+  <p class="swap">Already registered? <a href="#login">Log in</a></p>
+</div></section>
+
+<section id="dash" class="view"><div class="tabs" id="tabs"><button class="btn on" data-go="home">Home</button><button class="btn" data-go="products">Products</button><button class="btn" data-go="sell">Billing</button><button class="btn" data-go="khata">Khata</button><button class="btn" data-go="reports">Reports</button></div><div class="card" data-tab="home">
+  <h2>Dashboard</h2><p class="sub">You are logged in.</p>
+  <div class="info">
+    <div><small>Business</small><span id="dBiz">…</span></div>
+    <div><small>Name</small><span id="dName">…</span></div>
+    <div><small>Email</small><span id="dMail">…</span></div>
+    <div><small>Role</small><span id="dRole">…</span></div>
+    <div><small>Subscription</small><span id="dSub">…</span></div>
+  </div>
+  <div class="msg" id="dmsg" role="alert"></div>
+  <button class="btn" id="bOut" type="button">Log out</button>
+  <button class="btn" id="bExp" type="button">Export my products (CSV)</button>
+  <button class="btn" id="bClose" type="button">Close my account</button>
+</div>
+<div class="card" id="adminCard" data-tab="home" style="margin-top:16px;display:none">
+  <h2>Super Admin</h2><p class="sub">Only you can see this.</p>
+  <h3>Demo requests</h3><div id="areq"></div>
+  <h3>Customers</h3><div id="aten"></div>
+  <h3>Recent activity</h3><div id="alog"></div>
+  <div class="msg" id="amsg" role="alert"></div>
+</div>
+<div class="card" data-tab="products" style="margin-top:16px">
+  <h2>Products</h2><p class="sub">Your shop's items and stock.</p>
+  <form id="fProd" novalidate>
+    <label for="pn">Product name</label><input id="pn">
+    <div class="two">
+      <div><label for="pp">Price (Rs)</label><input id="pp" type="number" min="0" step="0.01" inputmode="decimal"></div>
+      <div><label for="ps">Stock</label><input id="ps" type="number" min="0" step="1" inputmode="numeric"></div>
+    </div>
+    <div class="two"><div><label for="pc">Cost price (Rs)</label><input id="pc" type="number" min="0" step="0.01" inputmode="decimal"></div><div><label for="pb">Barcode</label><input id="pb"></div></div>
+    <div id="pextra"></div>
+    <button class="btn primary" type="submit">Add product</button>
+  </form>
+  <div class="msg" id="pmsg" role="alert"></div>
+  <div id="plist" style="margin-top:18px"></div>
+</div>
+<div class="card" data-tab="sell" style="margin-top:16px">
+  <h2>Billing</h2><p class="sub">Sale, return or stock-in (purchase). Stock and accounts update automatically.</p>
+  <label for="xm">What are you doing?</label>
+  <select id="xm"><option value="sale">Sale</option><option value="return">Return</option><option value="purchase">Purchase (stock in)</option></select>
+  <label for="xp">Customer / supplier</label><select id="xp"></select>
+  <div id="xl"></div>
+  <button class="btn" id="xadd" type="button">+ Add item</button>
+  <p><b id="xt">Total: Rs 0</b></p>
+  <label for="xpd" id="xpdl">Paid now (Rs). Leave empty if fully paid.</label><input id="xpd" type="number" min="0" step="0.01" inputmode="decimal">
+  <button class="btn primary" id="xgo" type="button">Complete</button>
+  <div class="msg" id="xmsg" role="alert"></div>
+  <div id="inv" style="margin-top:16px"></div>
+</div>
+<div class="card" data-tab="khata" style="margin-top:16px">
+  <h2>Khata</h2><p class="sub">Customers (udhaar) and suppliers.</p>
+  <form id="fParty" data-msg="ymsg" novalidate>
+    <label for="yk">Add</label><select id="yk"><option value="customers">Customer</option><option value="suppliers">Supplier</option></select>
+    <label for="yn">Name</label><input id="yn">
+    <label for="yp">Phone</label><input id="yp" type="tel">
+    <button class="btn primary" type="submit">Save</button>
+  </form>
+  <div class="msg" id="ymsg" role="alert"></div>
+  <h3>Customers (owe you)</h3><div id="ycu"></div>
+  <h3>Suppliers (you owe)</h3><div id="ysu"></div>
+</div>
+<div class="card" data-tab="reports" style="margin-top:16px">
+  <h2>Reports</h2>
+  <div class="two"><div><label for="rf">From</label><input id="rf" type="date"></div><div><label for="rt2">To</label><input id="rt2" type="date"></div></div>
+  <button class="btn primary" id="rgo" type="button">Show report</button>
+  <div id="rout" style="margin-top:14px"></div>
+  <h3>Add expense</h3>
+  <form id="fExp" data-msg="rmsg2" novalidate>
+    <div class="two"><div><label for="en">Title</label><input id="en"></div><div><label for="ea">Amount</label><input id="ea" type="number" min="0" step="0.01" inputmode="decimal"></div></div>
+    <button class="btn" type="submit">Add expense</button>
+  </form>
+  <h3>Low stock (5 or less)</h3><div id="rlow"></div>
+  <div class="msg" id="rmsg2" role="alert"></div>
+</div></section>
+</main>
+<footer>&copy; 2026 UniverseTech. All rights reserved. Designed, built and owned by UniverseTech.<br>Powering Every Business.</footer>
+
+<script>
+var SUPABASE_URL="https://awoouuorfiuirodxirjb.supabase.co";
+var SUPABASE_KEY="sb_publishable_bqgkLaelNdroZWr3mXqzWA_fYOVKpG3";
+var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var session=null;
+var $=function(i){return document.getElementById(i)};
+var val=function(i){return $(i).value.trim()};
+var okEmail=function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)};
+function say(id,t,bad){var b=$(id);b.textContent=t;b.className="msg show"+(bad?" bad":"")}
+function nav(){
+  $("nav").innerHTML=session
+    ?'<a class="btn primary" href="#dash">Dashboard</a>'
+    :'<a class="btn" href="#login">Login</a><a class="btn primary" href="#register">Register</a>';
+}
+async function loadDash(){
+  $("dMail").textContent=session.user.email;
+  var p=await sb.from("profiles").select("full_name,role,tenants(name,status,plan,trial_ends_at,delete_after)").eq("id",session.user.id).maybeSingle();
+  if(p.error||!p.data){say("dmsg","Could not load your profile. Try again.",true);return}
+  $("dName").textContent=p.data.full_name||"-";
+  $("dRole").textContent=p.data.role;
+  var t=p.data.tenants||{};BT=t.business_type||"general";buildExtras();loadParties();
+  $("dBiz").textContent=t.name||"-";
+  var sub=(t.status||"-")+" | plan: "+(t.plan||"-");
+  if(t.status==="trial"&&t.trial_ends_at)sub+=" | "+Math.max(0,Math.ceil((new Date(t.trial_ends_at)-new Date())/864e5))+" days left";
+  if(t.status==="closed"&&t.delete_after)sub+=" | export your data before "+new Date(t.delete_after).toLocaleDateString();
+  $("dSub").textContent=sub;
+  $("bClose").style.display=t.status==="closed"?"none":"block";
+  var adm=p.data.role==="super_admin";
+  $("adminCard").style.display=adm?"block":"none";
+  if(adm)loadAdmin();
+  loadProducts();
+}
+async function loadProducts(){
+  var r=await sb.from("products").select("id,name,price,cost,stock,barcode,attrs").order("created_at",{ascending:false});
+  var box=$("plist");box.textContent="";
+  if(r.error){say("pmsg","Could not load products: "+r.error.message,true);return}
+  PR=r.data;fillLines();
+  if(!r.data.length){box.textContent="No products yet. Add your first one above.";return}
+  r.data.forEach(function(p){
+    var row=document.createElement("div");row.className="prow";
+    var a=document.createElement("div"),b=document.createElement("b"),s=document.createElement("small");
+    b.textContent=p.name;s.textContent="Rs "+p.price+" | Cost "+p.cost+" | Stock: "+p.stock+(p.barcode?" | "+p.barcode:"")+Object.keys(p.attrs||{}).map(function(k){return " | "+k+": "+p.attrs[k]}).join("");a.appendChild(b);a.appendChild(s);
+    var d=document.createElement("button");d.className="btn sm";d.type="button";d.textContent="Delete";
+    d.onclick=async function(){
+      if(!confirm("Delete "+p.name+"?"))return;
+      var x=await sb.from("products").delete().eq("id",p.id);
+      if(x.error)say("pmsg",x.error.message,true);else loadProducts();
+    };
+    var j=mk("button","btn sm");j.type="button";j.textContent="Adjust";
+    j.onclick=async function(){var v=parseInt(prompt("Stock change for "+p.name+" (-2 for damage, 5 to add):"),10);if(isNaN(v)||v===0)return;var x=await sb.rpc("adjust_stock",{p_product:p.id,p_change:v,p_reason:"manual adjustment"});if(x.error)say("pmsg",nice(x.error.message),true);else loadProducts()};
+    row.appendChild(a);row.appendChild(j);row.appendChild(d);box.appendChild(row);
+  });
+}
+$("fProd").addEventListener("submit",function(e){
+  e.preventDefault();
+  var price=parseFloat($("pp").value),stock=parseInt($("ps").value||"0",10);
+  if(!val("pn"))return say("pmsg","Enter the product name.",true);
+  if(isNaN(price)||price<0)return say("pmsg","Enter a valid price.",true);
+  if(isNaN(stock)||stock<0)return say("pmsg","Enter a valid stock number.",true);
+  busy(e.target,async function(){
+    var attrs={};(TF[BT]||[]).forEach(function(f){var v=val("px_"+f[0]);if(v)attrs[f[0]]=v});
+    var cost=parseFloat($("pc").value||"0");if(isNaN(cost)||cost<0){say("pmsg","Enter a valid cost price.",true);return}
+    var r=await sb.from("products").insert({name:val("pn"),price:price,cost:cost,stock:stock,barcode:val("pb")||null,attrs:attrs});
+    if(r.error)say("pmsg",r.error.message,true);
+    else{$("pmsg").className="msg";$("fProd").reset();loadProducts()}
+  });
+});
+function route(){
+  var h=(location.hash||"#home").slice(1);
+  var all=["home","demo","login","register","dash"];
+  if(all.indexOf(h)<0)h="home";
+  if(h==="dash"&&!session)h="login";
+  if((h==="login"||h==="register")&&session)h="dash";
+  all.forEach(function(v){$(v).classList.toggle("active",v===h)});
+  nav();window.scrollTo(0,0);
+  if(h==="dash")loadDash();
+}
+window.addEventListener("hashchange",route);
+sb.auth.onAuthStateChange(function(_e,s){session=s;route()});
+sb.auth.getSession().then(function(r){session=r.data.session;route()});
+
+async function busy(form,fn){
+  var b=form.querySelector("button");b.disabled=true;
+  try{await fn()}catch(e){say(form.dataset.msg||(form.id==="fReg"?"rmsg":form.id==="fProd"?"pmsg":form.id==="fDemo"?"qmsg":"lmsg"),"Network problem. Check your internet and try again.",true)}
+  b.disabled=false;
+}
+$("fLogin").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!okEmail(val("le")))return say("lmsg","Enter a valid email address.",true);
+  if(!$("lp").value)return say("lmsg","Enter your password.",true);
+  busy(e.target,async function(){
+    var r=await sb.auth.signInWithPassword({email:val("le"),password:$("lp").value});
+    if(r.error)say("lmsg",r.error.message,true);
+    else{$("lmsg").className="msg";location.hash="#dash"}
+  });
+});
+$("fReg").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!val("rb"))return say("rmsg","Enter your business name.",true);
+  if(!val("rn"))return say("rmsg","Enter your name.",true);
+  if(!okEmail(val("re")))return say("rmsg","Enter a valid email address.",true);
+  if($("rp").value.length<8)return say("rmsg","Use a password with at least 8 characters.",true);
+  busy(e.target,async function(){
+    var r=await sb.auth.signUp({email:val("re"),password:$("rp").value,
+      options:{data:{business_name:val("rb"),full_name:val("rn")},emailRedirectTo:location.origin+location.pathname}});
+    if(r.error)say("rmsg",/not approved|Database error/i.test(r.error.message)?"This email is not approved yet. Request a demo first, then register after approval.":r.error.message,true);
+    else if(!r.data.session)say("rmsg","Account created. Open the confirmation email we sent to "+val("re")+", then log in.");
+  });
+});
+var BT="general",PR=[],CU=[],SU=[],MODE="sale";
+var TF={mobile:[["imei","IMEI"],["warranty","Warranty (months)"]],medical:[["batch","Batch no."],["expiry","Expiry date"]],clothing:[["size","Size"],["color","Color"]],grocery:[["unit","Unit (kg, pcs)"]],supermarket:[["unit","Unit"]],butcher:[["unit","Unit (kg)"]],restaurant:[["category","Menu category"]],wholesale:[["unit","Unit / pack"]]};
+var ERR={ACCOUNT_NOT_ACTIVE:"Your account is not active.",CUSTOMER_REQUIRED_FOR_CREDIT:"Select a customer or supplier when paying less than the total.",BAD_PAYMENT:"The amount cannot be more than the total.",NO_ITEMS:"Add at least one item.",PRODUCT_NOT_FOUND:"Product not found.",BAD_ITEM:"Check the quantity and price."};
+function nice(m){for(var k in ERR)if(m.indexOf(k)>-1)return ERR[k];return m.replace("NOT_ENOUGH_STOCK:","Not enough stock:")}
+function money(n){return "Rs "+Number(n).toLocaleString()}
+function setTab(n){document.querySelectorAll("#dash [data-tab]").forEach(function(e){e.classList.toggle("off",e.dataset.tab!==n)});
+  document.querySelectorAll("#tabs [data-go]").forEach(function(b){b.classList.toggle("on",b.dataset.go===n)})}
+document.querySelectorAll("#tabs [data-go]").forEach(function(b){b.onclick=function(){setTab(b.dataset.go)}});
+setTab("home");
+function buildExtras(){var box=$("pextra");box.textContent="";(TF[BT]||[]).forEach(function(f){
+  var l=mk("label"),i=mk("input");l.textContent=f[1];l.htmlFor=i.id="px_"+f[0];if(f[0]==="expiry")i.type="date";box.append(l,i)})}
+function partyOpts(){var sel=$("xp");sel.textContent="";var o=mk("option");o.value="";
+  o.textContent=MODE==="purchase"?"Cash purchase (no supplier)":"Walk-in customer (cash)";sel.appendChild(o);
+  (MODE==="purchase"?SU:CU).forEach(function(x){var e=mk("option");e.value=x.id;e.textContent=x.name+" ("+money(x.balance)+")";sel.appendChild(e)})}
+function lineEl(){var d=mk("div","xl"),s=mk("select"),q=mk("input"),p=mk("input"),x=mk("button","btn sm");
+  var o=mk("option");o.value="";o.textContent="Product";s.appendChild(o);
+  PR.forEach(function(r){var e=mk("option");e.value=r.id;e.textContent=r.name+" ("+r.stock+")";s.appendChild(e)});
+  q.type="number";q.min="1";q.step="1";q.value="1";p.type="number";p.min="0";p.step="0.01";p.placeholder="Price";
+  s.onchange=function(){var r=PR.find(function(z){return z.id===s.value});if(r)p.value=MODE==="purchase"?r.cost:r.price;calc()};
+  q.oninput=p.oninput=calc;x.type="button";x.textContent="x";x.onclick=function(){d.remove();calc()};
+  d.append(s,q,p,x);return d}
+function lines(){var out=[];$("xl").querySelectorAll(".xl").forEach(function(d){var c=d.children,q=parseInt(c[1].value,10),pr=parseFloat(c[2].value);
+  if(c[0].value&&q>0&&!isNaN(pr))out.push({product_id:c[0].value,qty:q,price:pr})});return out}
+function calc(){var t=lines().reduce(function(a,l){return a+l.qty*l.price},0);$("xt").textContent="Total: "+money(t);return t}
+function fillLines(){$("xl").textContent="";$("xl").appendChild(lineEl());calc()}
+$("xm").onchange=function(){MODE=$("xm").value;partyOpts();
+  $("xpdl").textContent=MODE==="return"?"Refunded now (Rs). Leave empty if fully refunded.":"Paid now (Rs). Leave empty if fully paid.";fillLines()};
+$("xadd").onclick=function(){$("xl").appendChild(lineEl())};
+function showInvoice(id,items,tot,paid){var box=$("inv");box.textContent="";var d=mk("div","inv"),h=mk("b");
+  h.textContent=$("dBiz").textContent+" - "+(MODE==="return"?"Return note":"Invoice")+" #"+String(id).slice(0,8);d.appendChild(h);
+  var tb=mk("table");items.forEach(function(l){var p=PR.find(function(z){return z.id===l.product_id}),tr=mk("tr");
+    [p?p.name:"",l.qty,money(l.price),money(l.qty*l.price)].forEach(function(v){var td=mk("td");td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)});
+  d.appendChild(tb);var f=mk("div");f.textContent="Total "+money(tot)+" | Paid "+money(paid)+" | Balance "+money(tot-paid)+" | "+new Date().toLocaleString();d.appendChild(f);
+  var g=mk("small");g.textContent="Powered by UniverseTech";d.appendChild(g);
+  var pb=mk("button","btn sm");pb.type="button";pb.textContent="Print";pb.onclick=function(){window.print()};box.append(d,pb)}
+$("xgo").onclick=async function(){
+  var items=lines();if(!items.length)return say("xmsg","Add at least one item.",true);
+  var tot=calc(),paid=$("xpd").value===""?tot:parseFloat($("xpd").value);
+  if(isNaN(paid))return say("xmsg","Enter a valid amount.",true);
+  var party=$("xp").value||null,btn=$("xgo"),r;btn.disabled=true;
+  try{
+    if(MODE==="sale")r=await sb.rpc("create_sale",{p_customer:party,p_items:items,p_paid:paid});
+    else if(MODE==="return")r=await sb.rpc("create_return",{p_customer:party,p_items:items,p_refund:paid});
+    else r=await sb.rpc("create_purchase",{p_supplier:party,p_items:items,p_paid:paid});
+  }catch(e){btn.disabled=false;return say("xmsg","Network problem. Nothing was saved. Try again.",true)}
+  btn.disabled=false;
+  if(r.error)return say("xmsg",nice(r.error.message),true);
+  say("xmsg","Done.");
+  if(MODE!=="purchase")showInvoice(r.data,items,tot,paid);else $("inv").textContent="";
+  $("xpd").value="";loadProducts();loadParties();
+};
+function act2(label,fn){var b=mk("button","btn sm");b.type="button";b.textContent=label;b.onclick=fn;return b}
+async function loadParties(){
+  var a=await sb.from("customers").select("id,name,phone,balance").order("name");
+  var b=await sb.from("suppliers").select("id,name,phone,balance").order("name");
+  CU=a.data||[];SU=b.data||[];partyOpts();
+  [["ycu",CU,"customer"],["ysu",SU,"supplier"]].forEach(function(g){var box=$(g[0]);box.textContent="";
+    if(!g[1].length)box.textContent="None yet.";
+    g[1].forEach(function(x){var row=mk("div","prow");row.append(line(x.name,(x.phone||"-")+" | balance "+money(x.balance)));
+      row.append(act2(g[2]==="customer"?"Received":"Paid",async function(){
+        var v=parseFloat(prompt("Amount (Rs)"));if(isNaN(v)||v<=0)return;
+        var r=await sb.rpc("settle_balance",{p_kind:g[2],p_party:x.id,p_amount:v});
+        if(r.error)say("ymsg",nice(r.error.message),true);else loadParties()}));box.appendChild(row)})})}
+$("fParty").addEventListener("submit",function(e){e.preventDefault();
+  if(!val("yn"))return say("ymsg","Enter a name.",true);
+  busy(e.target,async function(){var r=await sb.from($("yk").value).insert({name:val("yn"),phone:val("yp")||null});
+    if(r.error)say("ymsg",r.error.message,true);else{$("fParty").reset();$("ymsg").className="msg";loadParties()}})});
+$("rf").value=$("rt2").value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+$("rgo").onclick=async function(){
+  var r=await sb.rpc("report_summary",{d1:$("rf").value,d2:$("rt2").value}),o=$("rout");o.textContent="";
+  if(r.error)return say("rmsg2",r.error.message,true);
+  var d=r.data,net=d.gross_profit-d.expenses;
+  [["Sales",d.sales],["Returns",d.returns],["Gross profit",d.gross_profit],["Expenses",d.expenses],["Net profit",net],["Purchases",d.purchases],["Customers owe you",d.receivable],["You owe suppliers",d.payable]].forEach(function(x){var row=mk("div","prow");row.append(line(x[0],money(x[1])));o.appendChild(row)});
+  var lb=$("rlow");lb.textContent="";PR.filter(function(p){return p.stock<=5}).forEach(function(p){var row=mk("div","prow");row.append(line(p.name,"stock "+p.stock));lb.appendChild(row)})};
+$("fExp").addEventListener("submit",function(e){e.preventDefault();var a=parseFloat($("ea").value);
+  if(!val("en")||isNaN(a)||a<=0)return say("rmsg2","Enter a title and an amount.",true);
+  busy(e.target,async function(){var r=await sb.from("expenses").insert({title:val("en"),amount:a});
+    if(r.error)say("rmsg2",r.error.message,true);else{$("fExp").reset();say("rmsg2","Expense saved.")}})});
+function mk(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
+function act(label,fn){var b=mk("button","btn sm");b.type="button";b.textContent=label;
+  b.onclick=async function(){b.disabled=true;var r=await fn();if(r&&r.error)say("amsg",r.error.message,true);else loadAdmin()};return b}
+function line(title,small){var a=mk("div"),b=mk("b"),s=mk("small");b.textContent=title;s.textContent=small;a.append(b,s);return a}
+async function loadAdmin(){
+  var rq=await sb.from("demo_requests").select("id,full_name,business_name,phone,email,business_type,status").order("created_at",{ascending:false});
+  var box=$("areq");box.textContent="";
+  if(rq.error)say("amsg",rq.error.message,true);
+  (rq.data||[]).forEach(function(q){
+    var row=mk("div","prow");
+    row.append(line(q.business_name+" ("+q.business_type+")",q.full_name+" | "+q.phone+" | "+q.email+" | "+q.status));
+    if(q.status==="pending"){
+      row.append(act("Approve",function(){return sb.rpc("admin_decide_request",{req_id:q.id,decision:"approved"})}),
+                 act("Reject",function(){return sb.rpc("admin_decide_request",{req_id:q.id,decision:"rejected"})}));
+    }
+    box.appendChild(row);
+  });
+  if(!box.children.length)box.textContent="No requests yet.";
+  var tn=await sb.from("tenants").select("id,name,business_type,status,plan,trial_ends_at").order("created_at",{ascending:false});
+  var tb=$("aten");tb.textContent="";
+  (tn.data||[]).forEach(function(t){
+    var row=mk("div","prow");
+    row.append(line(t.name+" ("+t.business_type+")",t.status+" | "+t.plan));
+    if(t.status!=="closed"){
+      var sel=mk("select");["demo","monthly","half_yearly","yearly"].forEach(function(x){var o=mk("option");o.value=o.textContent=x;if(x===t.plan)o.selected=true;sel.appendChild(o)});
+      row.append(sel,
+        act("Activate",function(){return sb.rpc("admin_update_tenant",{t:t.id,new_status:"active",new_plan:sel.value})}),
+        act("Suspend",function(){return sb.rpc("admin_update_tenant",{t:t.id,new_status:"suspended",new_plan:sel.value})}));
+    }
+    tb.appendChild(row);
+  });
+  var lg=await sb.from("audit_logs").select("action,detail,created_at").order("created_at",{ascending:false}).limit(15);
+  var lb=$("alog");lb.textContent="";
+  (lg.data||[]).forEach(function(l){var d=mk("div","prow");d.append(line(l.action,(l.detail||"")+" | "+new Date(l.created_at).toLocaleString()));lb.appendChild(d)});
+}
+$("fDemo").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(val("qn").length<2)return say("qmsg","Enter your name.",true);
+  if(val("qb").length<2)return say("qmsg","Enter your business name.",true);
+  if(val("qp").length<7)return say("qmsg","Enter a valid phone number.",true);
+  if(!okEmail(val("qe")))return say("qmsg","Enter a valid email address.",true);
+  busy(e.target,async function(){
+    var r=await sb.from("demo_requests").insert({full_name:val("qn"),business_name:val("qb"),phone:val("qp"),email:val("qe").toLowerCase(),business_type:$("qt").value});
+    if(r.error)say("qmsg",r.error.code==="23505"?"This email already has a request.":r.error.message,true);
+    else{$("fDemo").reset();say("qmsg","Request sent. After approval, register with the same email.")}
+  });
+});
+$("bExp").addEventListener("click",async function(){
+  var r=await sb.from("products").select("name,price,stock,created_at");
+  if(r.error)return say("dmsg",r.error.message,true);
+  var q=function(v){return '"'+String(v).replace(/^([=+\-@])/,"'$1").replace(/"/g,'""')+'"'};
+  var csv="name,price,stock,created_at\n"+r.data.map(function(x){return [x.name,x.price,x.stock,x.created_at].map(q).join(",")}).join("\n");
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="products.csv";a.click();
+});
+$("bClose").addEventListener("click",async function(){
+  if(!confirm("Close this business account? Your data stays available for export for 6 months, then it is permanently deleted."))return;
+  var r=await sb.rpc("close_my_account");
+  if(r.error)say("dmsg",r.error.message,true);else loadDash();
+});
+$("bOut").addEventListener("click",async function(){await sb.auth.signOut();location.hash="#home"});
+</script>
+</body>
+</html>
